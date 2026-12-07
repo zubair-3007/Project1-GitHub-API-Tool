@@ -1,0 +1,22 @@
+{
+    "user": {
+        "login": "zubair-3007",
+        "name": null,
+        "public_repos": 2,
+        "followers": 1
+    },
+    "repos": [
+        {
+            "name": "IMDB-MOVIES-EDA",
+            "stars": 0,
+            "last_updated": "2026-09-06T18:28:17Z",
+            "language": "Jupyter Notebook"
+        },
+        {
+            "name": "Project1-GitHub-API-Tool",
+            "stars": 0,
+            "last_updated": "2026-12-05T09:38:16Z",
+            "language": "Python"
+        }
+    ]
+}

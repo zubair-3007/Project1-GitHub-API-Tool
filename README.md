@@ -23,7 +23,7 @@ python main.py
 Change `user_name` in `main.py` to fetch a different user.
 
 ## Questions this data can answer
-1. Which is the user's most-starred repo?
+1. Which is the user's most-starred re
 2. Which language does the user use most?
 3. Which repo was updated most recently?
 
