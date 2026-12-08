@@ -3,7 +3,7 @@
         "login": "torvalds",
         "name": "Linus Torvalds",
         "public_repos": 13,
-        "followers": 334400
+        "followers": 334403
     },
     "repos": [
         {
@@ -44,8 +44,8 @@
         },
         {
             "name": "linux",
-            "stars": 257740,
-            "last_updated": "2026-12-08T15:20:32Z",
+            "stars": 257748,
+            "last_updated": "2026-12-08T15:59:52Z",
             "language": "C"
         },
         {

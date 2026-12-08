@@ -25,8 +25,18 @@ def load_data():
 def parsing():
     parser = argparse.ArgumentParser()
     parser.add_argument("username",help="Github username")
-    
+    parser.add_argument("-v","--verbose", action="store_true",help="Enable verbose output")
     args = parser.parse_args()
+    if args.verbose:
+        logging.basicConfig(level=logging.DEBUG)
+    else:
+        logging.basicConfig(level=logging.WARNING) 
+
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.WARNING,
+        format="%(levelname)s: %(message)s",
+        force=True
+    )   
     return args
 
 def answers(a,b,c):
@@ -34,15 +44,12 @@ def answers(a,b,c):
             f" Which is the user's most-starred repo? | {a}    \n"
             f" Which language does the user use most? | {b}        \n"
             f" Which repo was updated most recently?  | {c}    \n"
-            f"------------------------------------------------------------------"
-    )
-
+            f"------------------------------------------------------------------")
 
 def main():
     load_dotenv()
     token = os.getenv("GIT_TOKEN")
 
-    logging.basicConfig(level=logging.DEBUG)
 
     args = parsing()
 
