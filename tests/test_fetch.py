@@ -45,3 +45,7 @@ def test_repo_summary(mockdata):
                 {"name": "ali",  "stars":54, "last_updated": 53, "language": "python"}
                 ]
     assert expected == get_repos("anyone")
+
+@patch("fetch.requests.get")
+def test_empty_repo(mockdata):
+    mockdata.return_value.json.return_value = []

@@ -4,9 +4,11 @@ import json
 import requests
 import logging
 import os
+import argparse
+from dotenv import load_dotenv
 
 SAVE_FILE = "data/raw.json"
-user_name = "zubair-3007"
+
 
 def save_data(data):
     os.makedirs("data", exist_ok=True)
@@ -20,36 +22,53 @@ def load_data():
     except (FileNotFoundError,json.JSONDecodeError):
         return None
 
+def parsing():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("username",help="Github username")
+    
+    args = parser.parse_args()
+    return args
+
+def answers(a,b,c):
+    print(  f"------------------------------------------------------------------\n"
+            f" Which is the user's most-starred repo? | {a}    \n"
+            f" Which language does the user use most? | {b}        \n"
+            f" Which repo was updated most recently?  | {c}    \n"
+            f"------------------------------------------------------------------"
+    )
+
+
 def main():
+    load_dotenv()
+    token = os.getenv("GIT_TOKEN")
+
+    logging.basicConfig(level=logging.DEBUG)
+
+    args = parsing()
+
     try:
-        data = {"user" : fetch_username(user_name),
-                "repos" : get_repos(user_name)}
+        data = {"user" : fetch_username(args.username,token),
+                "repos" : get_repos(args.username,token)}
         save_data(data)
-        print(data)
+        logging.debug(data)
     except requests.RequestException as e:
-        load  = load_data()
-        if load is not None:
-            logging.warning(f"{e}, API failed, using previously saved data")
-            print(load)
+        data = load_data()
+        if data is not None:
+            if data["user"]["login"].lower() == args.username.lower():
+                logging.warning(f"{e}, API failed, using previously saved data")
+                logging.debug(data)
+            else:
+                logging.error("the API failed and the saved data belongs to a different user")
+                raise SystemExit(1)
         else:
             logging.error(f"{e} there's no saved data to fall back on.")
             raise SystemExit(1)
 
-    load = load_data()
-    most_starred_repo = most_starred(load)
-    most_used_language_repo = most_used_language(load)
-    latest_updated_repo = latest_update(load)
+    most_starred_repo = most_starred(data)
+    most_used_language_repo = most_used_language(data)
+    latest_updated_repo = latest_update(data)
 
-   
-    print( f"------------------------------------------------------------------\n"
-          f" Which is the user's most-starred repo? | {most_starred_repo}    \n"
-          f" Which language does the user use most? | {most_used_language_repo}        \n"
-          f" Which repo was updated most recently?  | {latest_updated_repo}    \n"
-          f"------------------------------------------------------------------"
-    )
-
-
-
+    answers(most_starred_repo,most_used_language_repo,latest_updated_repo)
 
 
 if __name__ == "__main__":

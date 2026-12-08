@@ -1,22 +1,88 @@
 {
     "user": {
-        "login": "zubair-3007",
-        "name": null,
-        "public_repos": 2,
-        "followers": 1
+        "login": "torvalds",
+        "name": "Linus Torvalds",
+        "public_repos": 13,
+        "followers": 334400
     },
     "repos": [
         {
-            "name": "IMDB-MOVIES-EDA",
-            "stars": 0,
-            "last_updated": "2026-09-06T18:28:17Z",
-            "language": "Jupyter Notebook"
+            "name": "1590A",
+            "stars": 589,
+            "last_updated": "2026-12-08T08:47:56Z",
+            "language": "OpenSCAD"
         },
         {
-            "name": "Project1-GitHub-API-Tool",
-            "stars": 0,
-            "last_updated": "2026-12-05T09:38:16Z",
-            "language": "Python"
+            "name": "AudioNoise",
+            "stars": 4543,
+            "last_updated": "2026-12-08T14:15:11Z",
+            "language": "C"
+        },
+        {
+            "name": "GuitarPedal",
+            "stars": 2547,
+            "last_updated": "2026-12-08T13:03:31Z",
+            "language": "C"
+        },
+        {
+            "name": "HunspellColorize",
+            "stars": 406,
+            "last_updated": "2026-12-07T22:37:03Z",
+            "language": "C"
+        },
+        {
+            "name": "libdc-for-dirk",
+            "stars": 414,
+            "last_updated": "2026-12-02T02:54:42Z",
+            "language": "C"
+        },
+        {
+            "name": "libgit2",
+            "stars": 405,
+            "last_updated": "2026-12-02T02:54:44Z",
+            "language": "C"
+        },
+        {
+            "name": "linux",
+            "stars": 257740,
+            "last_updated": "2026-12-08T15:20:32Z",
+            "language": "C"
+        },
+        {
+            "name": "makera-pcb",
+            "stars": 65,
+            "last_updated": "2026-12-08T11:14:26Z",
+            "language": null
+        },
+        {
+            "name": "pesconvert",
+            "stars": 597,
+            "last_updated": "2026-12-03T23:24:54Z",
+            "language": "C"
+        },
+        {
+            "name": "ScrollWheel",
+            "stars": 390,
+            "last_updated": "2026-12-07T22:34:30Z",
+            "language": "C"
+        },
+        {
+            "name": "subsurface-for-dirk",
+            "stars": 486,
+            "last_updated": "2026-12-02T02:54:36Z",
+            "language": "C++"
+        },
+        {
+            "name": "test-tlb",
+            "stars": 1096,
+            "last_updated": "2026-12-02T12:30:05Z",
+            "language": "C"
+        },
+        {
+            "name": "uemacs",
+            "stars": 2215,
+            "last_updated": "2026-12-08T06:35:29Z",
+            "language": "C"
         }
     ]
 }
